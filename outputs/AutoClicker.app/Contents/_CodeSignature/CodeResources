@@ -3,9 +3,33 @@
 <plist version="1.0">
 <dict>
 	<key>files</key>
-	<dict/>
+	<dict>
+		<key>Resources/AppIcon.icns</key>
+		<data>
+		p+MC2qoSf0C94VeqvoqELF/kECw=
+		</data>
+		<key>Resources/Assets.car</key>
+		<data>
+		yarwLJClI31GMVgsQ17fxnC1QcU=
+		</data>
+	</dict>
 	<key>files2</key>
-	<dict/>
+	<dict>
+		<key>Resources/AppIcon.icns</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BwQgk/JG/0C6uVsiar85MiYfl3UulkvWawnvLorKsKc=
+			</data>
+		</dict>
+		<key>Resources/Assets.car</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Z9wGyUf45/UB8VLFtMAL4WqMsr6T6WFiyDarPD2EzFw=
+			</data>
+		</dict>
+	</dict>
 	<key>rules</key>
 	<dict>
 		<key>^Resources/</key>
