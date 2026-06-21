@@ -91,6 +91,13 @@ AutoClicker posts real mouse events through macOS Accessibility APIs. Before
 using it in another app, confirm that automation is allowed there. You are
 responsible for any effects caused by automated clicking.
 
+## Feedback
+
+Have a bug report, feature request, or idea? Share it on the AutoClicker
+feedback board:
+
+[macOS AutoClicker Feedback](https://inigoromano.canny.io/macos-autoclicker-feedback)
+
 ## License
 
 AutoClicker is released under the [MIT License](LICENSE).
