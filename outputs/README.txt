@@ -8,7 +8,7 @@ Requirements
 
 Install and First Launch
 ------------------------
-1. Unzip AutoClicker-1.2.zip.
+1. Unzip AutoClicker-1.3.zip.
 2. Move AutoClicker.app to Applications, or keep it anywhere you prefer.
 3. On first launch, macOS may block the app because this free build is
    ad-hoc signed and not notarized.

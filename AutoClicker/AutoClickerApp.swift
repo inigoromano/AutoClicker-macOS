@@ -17,7 +17,15 @@ struct AutoClickerApp: App {
                 }
                 .disabled(!model.isRunning && !model.canStart)
             }
+
+            HelpCommands()
         }
+
+        Window("AutoClicker Help", id: "help") {
+            HelpView()
+        }
+        .defaultSize(width: 540, height: 640)
+        .windowResizability(.contentMinSize)
 
         MenuBarExtra {
             MenuBarContentView(model: model)

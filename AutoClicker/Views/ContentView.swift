@@ -4,44 +4,49 @@ struct ContentView: View {
     @ObservedObject var model: AppModel
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 18) {
-                statusHeader
-                targetSection
-                clickSection
-                speedSection
-                runLimitSection
-                shortcutSection
-                accessibilitySection
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 18) {
+                    statusHeader
+                    targetSection
+                    clickSection
+                    speedSection
+                    runLimitSection
+                    shortcutSection
+                    accessibilitySection
 
-                if let error = model.validationErrors.first {
-                    Label(error, systemImage: "exclamationmark.triangle.fill")
-                        .font(.callout)
-                        .foregroundStyle(.red)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 2)
+                    if let error = model.validationErrors.first {
+                        Label(error, systemImage: "exclamationmark.triangle.fill")
+                            .font(.callout)
+                            .foregroundStyle(.red)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 2)
+                    }
+
+                    Button {
+                        model.toggleClicking()
+                    } label: {
+                        Label(
+                            model.isRunning ? "Stop Clicking" : "Start Clicking",
+                            systemImage: model.isRunning ? "stop.fill" : "play.fill"
+                        )
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 5)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(model.isRunning ? .red : .accentColor)
+                    .controlSize(.large)
+                    .disabled(!model.isRunning && !model.canStart)
+
+                    Text("Global toggle: \(model.configuration.hotKey.displayName)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-
-                Button {
-                    model.toggleClicking()
-                } label: {
-                    Label(
-                        model.isRunning ? "Stop Clicking" : "Start Clicking",
-                        systemImage: model.isRunning ? "stop.fill" : "play.fill"
-                    )
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 5)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(model.isRunning ? .red : .accentColor)
-                .controlSize(.large)
-                .disabled(!model.isRunning && !model.canStart)
-
-                Text("Global toggle: \(model.configuration.hotKey.displayName)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                .padding(24)
             }
-            .padding(24)
+
+            Divider()
+            footer
         }
         .frame(minWidth: 520, idealWidth: 560, minHeight: 620, idealHeight: 700)
         .background(Color(nsColor: .windowBackgroundColor))
@@ -55,6 +60,21 @@ struct ContentView: View {
         ) { _ in
             model.refreshAccessibilityStatus()
         }
+    }
+
+    private var footer: some View {
+        HStack(spacing: 5) {
+            Text("Made by")
+            Link("Inigo Romano", destination: AppLinks.developerWebsite)
+
+            Spacer()
+
+            Link("Feedback & Suggestions", destination: AppLinks.feedbackBoard)
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 11)
     }
 
     private var statusHeader: some View {
